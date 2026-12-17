@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../data/portfolio_data.dart';
 import '../shared/common.dart';
@@ -128,7 +129,12 @@ class ProjectDetail extends StatelessWidget {
       if (p.web != null)
         ActionButton('Open web app', Icons.open_in_new, () => openLink(p.web!), primary: p.download == null),
       if (p.github != null)
-        ActionButton('View code', Icons.code, () => openLink(p.github!), primary: p.download == null && p.web == null),
+        ActionButton(
+          'View code',
+          FontAwesomeIcons.github,
+          () => openLink(p.github!),
+          primary: p.download == null && p.web == null,
+        ),
       if (p.status == ProjectStatus.inDevelopment)
         ActionButton(
           'Ask for a demo',
@@ -320,8 +326,8 @@ class ContactView extends StatelessWidget {
             children: [
               row(Icons.mail_outline, 'Email', Profile.email, 'mailto:${Profile.email}'),
               row(Icons.call_outlined, 'Phone', Profile.phone, 'tel:${Profile.phone.replaceAll(' ', '')}'),
-              row(Icons.work_outline, 'LinkedIn', 'sorunke-hassan', Profile.linkedin),
-              row(Icons.code, 'GitHub', 'Hassan-akachi', Profile.github),
+              row(FontAwesomeIcons.linkedinIn, 'LinkedIn', 'sorunke-hassan', Profile.linkedin),
+              row(FontAwesomeIcons.github, 'GitHub', 'Hassan-akachi', Profile.github),
             ],
           ),
         ),
@@ -365,7 +371,15 @@ class ResumeView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  ActionButton('PDF', Icons.download_rounded, () => openLink(Profile.resumePdf), primary: true),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ActionButton('CV (PDF)', Icons.download_rounded, () => openLink(Profile.resumePdf), primary: true),
+                  ActionButton('Backend CV (PDF)', Icons.download_rounded, () => openLink(Profile.backendCvPdf)),
                 ],
               ),
               const SizedBox(height: 8),

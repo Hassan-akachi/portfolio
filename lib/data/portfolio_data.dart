@@ -78,7 +78,8 @@ class Profile {
   static const phone = '+234 816 165 3200';
   static const github = 'https://github.com/Hassan-akachi';
   static const linkedin = 'https://www.linkedin.com/in/sorunke-hassan-8752ab1b6';
-  static const resumePdf = 'resume/Hassan_Sorunke_Resume.pdf';
+  static const resumePdf = 'https://drive.google.com/file/d/1ST19y93zk2zXsau6KF9xRlHEj4t3rCGU/view?usp=sharing';
+  static const backendCvPdf = 'https://drive.google.com/file/d/1CdPdXholfKltZxUBoWX4mmbszOMvhryb/view?usp=sharing';
   static const education =
       'B.Sc. Computer Science & Engineering (Second Class Upper), Obafemi Awolowo University, 2019 – 2025';
   static const languages = 'English (fluent) · Yoruba (native) · Arabic (basic)';

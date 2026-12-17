@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../content/apps.dart';
 import '../content/views.dart';
@@ -619,8 +620,8 @@ class _Dock extends StatelessWidget {
         children: [
           item('Call', Icons.call, const Color(0xFF13A454), 'tel:${Profile.phone.replaceAll(' ', '')}'),
           item('Email', Icons.mail, const Color(0xFF2F6FE0), 'mailto:${Profile.email}'),
-          item('GitHub', Icons.code, const Color(0xFF24292F), Profile.github),
-          item('LinkedIn', Icons.work, const Color(0xFF0A66C2), Profile.linkedin),
+          item('GitHub', FontAwesomeIcons.github, const Color(0xFF24292F), Profile.github),
+          item('LinkedIn', FontAwesomeIcons.linkedinIn, const Color(0xFF0A66C2), Profile.linkedin),
         ],
       ),
     );

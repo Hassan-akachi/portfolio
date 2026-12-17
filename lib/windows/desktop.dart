@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../content/apps.dart';
 import '../content/views.dart';
@@ -189,8 +190,14 @@ class _WindowsDesktopState extends State<WindowsDesktop> {
       (
         'github',
         'GitHub',
-        const MarkIcon('', Color(0xFF24292F), size: 40, radius: 8, icon: Icons.code),
+        const MarkIcon('', Color(0xFF24292F), size: 40, radius: 8, icon: FontAwesomeIcons.github),
         () => openLink(Profile.github),
+      ),
+      (
+        'linkedin',
+        'LinkedIn',
+        const MarkIcon('', Color(0xFF0A66C2), size: 40, radius: 8, icon: FontAwesomeIcons.linkedinIn),
+        () => openLink(Profile.linkedin),
       ),
       ('contact', 'Contact', contact.icon(size: 40, radius: 8), () => _open('contact')),
     ];
@@ -980,18 +987,18 @@ class _StartMenuState extends State<_StartMenu> {
                       children: [
                         Expanded(
                           child: rec(
-                            'Hassan_Sorunke_Resume.pdf',
-                            'Download the PDF',
+                            'Hassan_Sorunke_CV.pdf',
+                            'Mobile & full-stack CV',
                             const MarkIcon('PDF', Color(0xFFC42B1C), size: 32, radius: 6),
                             () => openLink(Profile.resumePdf),
                           ),
                         ),
                         Expanded(
                           child: rec(
-                            'SofiBanque',
-                            'Mobile banking · in development',
-                            allApps['p:sofibanque']!.icon(size: 32, radius: 6),
-                            () => widget.onOpen('p:sofibanque'),
+                            'Hassan_Sorunke_Backend_CV.pdf',
+                            'Backend CV',
+                            const MarkIcon('PDF', Color(0xFFC42B1C), size: 32, radius: 6),
+                            () => openLink(Profile.backendCvPdf),
                           ),
                         ),
                       ],
@@ -1011,10 +1018,10 @@ class _StartMenuState extends State<_StartMenu> {
                         ),
                         Expanded(
                           child: rec(
-                            'Anthropic MCP certificates',
-                            'Certifications',
-                            const MarkIcon('MCP', Color(0xFF8A5A2B), size: 32, radius: 6),
-                            () => widget.onOpen('skills'),
+                            'SofiBanque',
+                            'Mobile banking · in development',
+                            allApps['p:sofibanque']!.icon(size: 32, radius: 6),
+                            () => widget.onOpen('p:sofibanque'),
                           ),
                         ),
                       ],
