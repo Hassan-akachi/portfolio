@@ -17,6 +17,7 @@ class Project {
   final String? github;
   final String? download;
   final String? web;
+  final String? appStore; // Apple App Store
   final ProjectStatus status;
   final bool isGame;
   final bool containLogo; // wide logos: fit inside instead of cropping
@@ -34,6 +35,7 @@ class Project {
     this.github,
     this.download,
     this.web,
+    this.appStore,
     this.status = ProjectStatus.openSource,
     this.isGame = false,
     this.containLogo = false,
@@ -104,7 +106,9 @@ const projects = <Project>[
     ],
     stack: ['Flutter', 'Dart', 'OAuth 2.0', 'Biometrics', 'JWT', 'Intl (EN/FR)', 'Clean Architecture'],
     logo: '${_img}sofibanque.png',
-    status: ProjectStatus.inDevelopment,
+    download: 'https://play.google.com/store/apps/details?id=com.hyveglobal.sofibanque',
+    appStore: 'https://apps.apple.com/us/app/mysofibanque/id6781171260',
+    status: ProjectStatus.live,
   ),
   Project(
     id: 'alibsa',
@@ -230,6 +234,7 @@ const projects = <Project>[
     stack: ['Flutter', 'BLoC', 'Hive', 'flutter_tts'],
     logo: '${_img}flashlearner.png',
     download: 'https://play.google.com/store/apps/details?id=com.iafsawii.flashlearners.jambcbt',
+    appStore: 'https://apps.apple.com/us/app/flashlearners-cbt-study/id6469225765',
     status: ProjectStatus.live,
   ),
   Project(

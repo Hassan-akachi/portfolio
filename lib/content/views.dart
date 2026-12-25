@@ -120,12 +120,11 @@ class ProjectDetail extends StatelessWidget {
     final p = project;
     final actions = <Widget>[
       if (p.download != null)
-        ActionButton(
-          p.download!.contains('play.google') ? 'Get it on Google Play' : 'Download APK',
-          Icons.download_rounded,
-          () => openLink(p.download!),
-          primary: true,
-        ),
+        p.download!.contains('play.google')
+            ? ActionButton('Google Play', FontAwesomeIcons.googlePlay, () => openLink(p.download!), primary: true)
+            : ActionButton('Download APK', Icons.download_rounded, () => openLink(p.download!), primary: true),
+      if (p.appStore != null)
+        ActionButton('App Store', FontAwesomeIcons.appStoreIos, () => openLink(p.appStore!), primary: true),
       if (p.web != null)
         ActionButton('Open web app', Icons.open_in_new, () => openLink(p.web!), primary: p.download == null),
       if (p.github != null)
