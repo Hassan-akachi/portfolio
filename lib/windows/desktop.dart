@@ -1019,7 +1019,7 @@ class _StartMenuState extends State<_StartMenu> {
                         Expanded(
                           child: rec(
                             'SofiBanque',
-                            'Mobile banking · in development',
+                            'Mobile banking · App Store & Google Play',
                             allApps['p:sofibanque']!.icon(size: 32, radius: 6),
                             () => widget.onOpen('p:sofibanque'),
                           ),
