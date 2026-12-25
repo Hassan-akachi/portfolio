@@ -1,0 +1,48 @@
+# Builds the Flutter web app and publishes it to https://hassan-akachi.github.io
+# on every push to master (or when run by hand from the Actions tab).
+#
+# One-time setup: a deploy key with write access on Hassan-akachi.github.io,
+# and its private half saved here as the secret SITE_DEPLOY_KEY.
+# See DEPLOY.md.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Only one deploy at a time; a newer push cancels an older one still running.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.41.7
+          cache: true
+
+      - run: flutter pub get
+
+      # Stop before publishing if the tests fail.
+      - run: flutter test
+
+      - run: flutter build web --release
+
+      - name: Publish to Hassan-akachi.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.SITE_DEPLOY_KEY }}
+          external_repository: Hassan-akachi/Hassan-akachi.github.io
+          publish_branch: main
+          publish_dir: ./build/web
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: Deploy portfolio ${{ github.sha }}
